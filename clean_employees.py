@@ -1,6 +1,5 @@
 
 import csv
-import os
 
 input_file = "data/employees.csv"
 output_file = "data/cleaned_employees.csv"
@@ -34,3 +33,20 @@ print("Total employees:", len(valid_employees) + invalid_count)
 print("Valid employees:", len(valid_employees))
 print("Invalid employees:", invalid_count)
 print("Cleaned data saved to:", output_file)
+
+# Department Summary
+department_count = {}
+
+for employee in valid_employees:
+    department = employee["department"]
+
+    if department in department_count:
+        department_count[department] += 1
+    else:
+        department_count[department] = 1
+
+print("\nDepartment Summary:")
+
+for department, count in department_count.items():
+    print(f"{department}: {count} employees")
+
